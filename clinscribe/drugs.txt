@@ -1,0 +1,125 @@
+# One drug per line: Spanish name / English name / other English names.
+# A single name means it is written the same way in both.
+#
+# Qwen listens for all of them, the notes suggest the English ones, and the checks treat every
+# name on a line as the same drug. Edit it to match what you prescribe.
+# Names with accents can have up to 15 characters.
+paracetamol / paracetamol / acetaminophen
+ibuprofeno / ibuprofen
+naproxeno / naproxen
+diclofenaco / diclofenac
+ketorolaco / ketorolac
+ketoprofeno / ketoprofen
+celecoxib
+meloxicam
+metamizol / metamizole
+tramadol
+codeína / codeine
+morfina / morphine
+pregabalina / pregabalin
+gabapentina / gabapentin
+ciclobenzaprina / cyclobenzaprine
+clorzoxazona / chlorzoxazone
+amoxicilina / amoxicillin
+clavulánico / clavulanate
+ampicilina / ampicillin
+penicilina / penicillin
+cefadroxilo / cefadroxil
+cefalexina / cephalexin
+cefuroxima / cefuroxime
+ceftriaxona / ceftriaxone
+azitromicina / azithromycin
+claritromicina / clarithromycin
+ciprofloxacino / ciprofloxacin
+levofloxacino / levofloxacin
+clindamicina / clindamycin
+doxiciclina / doxycycline
+metronidazol / metronidazole
+nitrofurantoína / nitrofurantoin
+fosfomicina / fosfomycin
+cotrimoxazol / cotrimoxazole
+aciclovir / acyclovir
+valaciclovir / valacyclovir
+oseltamivir
+fluconazol / fluconazole
+clotrimazol / clotrimazole
+terbinafina / terbinafine
+albendazol / albendazole
+losartán / losartan
+valsartán / valsartan
+telmisartán / telmisartan
+enalapril
+lisinopril
+amlodipino / amlodipine
+nifedipino / nifedipine
+atenolol
+bisoprolol
+carvedilol
+propranolol
+hidroclorotiazida / hydrochlorothiazide
+furosemida / furosemide
+espironolactona / spironolactone
+atorvastatina / atorvastatin
+rosuvastatina / rosuvastatin
+simvastatina / simvastatin
+clopidogrel
+warfarina / warfarin
+acenocumarol / acenocoumarol
+rivaroxabán / rivaroxaban
+apixabán / apixaban
+metformina / metformin
+glibenclamida / glibenclamide / glyburide
+gliclazida / gliclazide
+sitagliptina / sitagliptin
+empagliflozina / empagliflozin
+dapagliflozina / dapagliflozin
+insulina glargina / insulin glargine
+insulina NPH / insulin NPH
+levotiroxina / levothyroxine
+omeprazol / omeprazole
+esomeprazol / esomeprazole
+pantoprazol / pantoprazole
+famotidina / famotidine
+domperidona / domperidone
+metoclopramida / metoclopramide
+ondansetrón / ondansetron
+loperamida / loperamide
+lactulosa / lactulose
+prednisona / prednisone
+prednisolona / prednisolone
+dexametasona / dexamethasone
+betametasona / betamethasone
+hidrocortisona / hydrocortisone
+salbutamol / salbutamol / albuterol
+budesonida / budesonide
+fluticasona / fluticasone
+salmeterol
+montelukast
+ipratropio / ipratropium
+loratadina / loratadine
+desloratadina / desloratadine
+cetirizina / cetirizine
+levocetirizina / levocetirizine
+clorfenamina / chlorpheniramine
+sertralina / sertraline
+fluoxetina / fluoxetine
+escitalopram
+paroxetina / paroxetine
+venlafaxina / venlafaxine
+duloxetina / duloxetine
+amitriptilina / amitriptyline
+trazodona / trazodone
+quetiapina / quetiapine
+risperidona / risperidone
+clonazepam
+alprazolam
+lorazepam
+zolpidem
+levetiracetam
+carbamazepina / carbamazepine
+lamotrigina / lamotrigine
+valproato / valproate
+alopurinol / allopurinol
+colchicina / colchicine
+tamsulosina / tamsulosin
+finasterida / finasteride

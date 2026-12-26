@@ -3,31 +3,27 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "setup": "sh scripts/setup.sh",
+    "dev": "concurrently -k -n web,api -c cyan,green \"next dev\" \"npm:dev:api\"",
+    "dev:api": ".venv/bin/uvicorn clinscribe.api:app --reload --reload-dir clinscribe --port 8000 --env-file .env.local",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint .",
+    "test": ".venv/bin/python -m pytest -q"
   },
   "dependencies": {
     "@clerk/nextjs": "^6.39.0",
-    "@microsoft/fetch-event-source": "^2.0.1",
-    "@tailwindcss/typography": "^0.5.19",
-    "gsap": "^3.15.0",
-    "next": "^16.1.6",
+    "next": "^16.5.3",
     "react": "^19.1.4",
-    "react-datepicker": "^9.1.0",
-    "react-dom": "^19.1.4",
-    "react-markdown": "^10.1.0",
-    "remark-breaks": "^4.0.0",
-    "remark-gfm": "^4.0.1"
+    "react-dom": "^19.1.4"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
-    "@types/react-datepicker": "^6.2.0",
     "@types/react-dom": "^19",
+    "concurrently": "^9.2.5",
     "eslint": "^9",
     "eslint-config-next": "15.5.6",
     "tailwindcss": "^4",

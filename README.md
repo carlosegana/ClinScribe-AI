@@ -1,16 +1,11 @@
 <div align="center">
 
-<img src="img/Logo.jpeg" width="440" alt="ClinScribe AI — Streams documentation. Restores care." />
+<img src="img/Logo.jpeg" width="440" alt="ClinScribe AI. Streams documentation. Restores care." />
 
 ### The visit is over. The paperwork isn't.
 
-**Every clinician pays the same tax.** The patient walks out, and then comes the second shift —
-hours a day retyping what you already know, while the waiting room fills and dinner goes cold.
-Documentation has quietly become the reason good clinicians burn out.
-
-**ClinScribe AI hands that time back.** Paste the encounter exactly as you scribbled it —
-abbreviations, fragments, vitals and all. Get back a clean visit summary, a prioritized
-follow-up list, and a patient-ready message. One pass. You stay the editor.
+Doctors finish a consultation and then sit down to write it all again. ClinScribe listens to the
+visit, reads the doctor's shorthand, and hands back a clean prescription to review, print or email.
 
 <br/>
 
@@ -26,238 +21,127 @@ follow-up list, and a patient-ready message. One pass. You stay the editor.
 
 ---
 
-## See it run
-
-Messy notes in. Three finished clinical artifacts out — streamed token by token, in seconds.
-
 <div align="center">
-  <img src="img/demo.gif" width="880" alt="ClinScribe AI end-to-end demo" />
+  <img src="img/landing.jpg" width="880" alt="ClinScribe landing page" />
 </div>
 
----
+## What it does
 
-## Why this exists
+**Listens.** Record the visit in the browser or upload an audio file. ClinScribe transcribes it and
+pulls out what the patient mentioned: symptoms, allergies, current medicines, worries.
 
-Clinicians didn't train for years to become typists. Yet after every encounter the same ritual
-repeats: open a blank field, reconstruct what just happened, and translate it three times over —
-once for the chart, once for the care plan, once for the patient. It's repetitive, it's
-error-prone when you're tired, and it's the quiet thief of both clinical time and attention.
-
-ClinScribe AI attacks exactly that moment. It takes the messy, real-world notes you already
-write and turns them into three finished artifacts in a single streamed pass — so the writing is
-done by the time you've read it, and your job shrinks to what it should have been all along:
-**reviewing and approving, not retyping.**
-
-**What it is not:** not an EHR, not a scribe that listens to audio, and not a certified medical
-device. It is a single, focused text-to-documentation step that a clinician reviews before use.
-
----
-
-## How it works
-
-### 1 · Land
-
-A single promise, no onboarding maze. Clinical intelligence that converts encounters into
-structured records — in seconds.
-
-<div align="center">
-  <img src="img/landingpage.png" width="880" alt="ClinScribe AI landing page" />
-</div>
-
-<br/>
-
-### 2 · Write it the way you actually write it
-
-Patient, date, and the raw note. Fragments, abbreviations, vitals, dosages — no template to
-fill, no fields to fight.
-
-<div align="center">
-  <img src="img/product.png" width="880" alt="Consultation notes input form" />
-</div>
-
-<br/>
-
-### 3 · Get three finished artifacts
-
-The response streams live as Markdown. Same three sections, every single time — the backend
-verifies their presence before it closes the stream.
-
-<div align="center">
-  <img src="img/result_sample.png" width="880" alt="Generated clinical documentation" />
-</div>
+**Reads shorthand.** The doctor types the diagnosis and treatment the way they would on paper:
 
 ```
-### Summary of visit for the doctor's records
-### Next steps for the doctor
-### Draft of email to patient in patient-friendly language
+mechanical low back pain
+ibuprofen 400 q8h x5d
+lumbar x-ray, follow up in 5 days
 ```
 
----
+Visits and notes can be in Spanish or English. The prescription is always in English. Three letters of a medicine and `Tab` complete it, with the names in
+`clinscribe/drugs.txt`. Treatments already prescribed are one click away. They are learned from
+what was sent or downloaded, on this device only. The notes can be written while the
+visit is being recorded: one button stops the recording, waits for the transcript and writes the prescription.
 
-## Quick start
+<div align="center">
+  <img src="img/capture.png" width="880" alt="Patient, recording and quick notes on one screen" />
+</div>
 
-**Prerequisites** — Node.js 20+, Python 3.12+, and the
-[Vercel CLI](https://vercel.com/docs/cli) (the Python function does not run under `next dev`).
-You will also need an [OpenAI API key](https://platform.openai.com/api-keys) and a
-[Clerk](https://clerk.com) application.
+**Writes the prescription.** Every field can be edited. Anything that doesn't match the recording or
+the notes, such as a different dose or a drug the doctor said to avoid, is highlighted and has to be
+confirmed before the prescription can leave the app.
+
+<div align="center">
+  <img src="img/review.png" width="880" alt="What the patient reported, next to the editable prescription" />
+</div>
+
+**Sends it.** Download the PDF or email it. The patient gets the diagnosis, each medicine and the next steps
+laid out in plain language, with the PDF attached.
+
+**Can be verified.** Every prescription is valid for 7 days unless the doctor changes it, and carries a signed QR
+code. Scanning it shows if it is authentic, if it is still valid and which medicines it was issued with, so a dose
+changed on paper is easy to spot. Nothing is stored: the signed data travels inside the code.
+
+<div align="center">
+  <img src="img/prescription.png" width="620" alt="Prescription PDF with the QR code" />
+</div>
+
+## Run it
+
+You need Node.js 20+, Python 3.10+, an [Alibaba Model Studio key](https://modelstudio.console.alibabacloud.com/ap-southeast-1/model/settings/api-key) (Qwen) or an [OpenAI API key](https://platform.openai.com/api-keys), and a
+[Clerk](https://clerk.com) application with a plan called `premium_subscription`.
 
 ```bash
 git clone https://github.com/carlosegana/ClinScribe-AI.git
 cd ClinScribe-AI
-npm install
+npm run setup        # installs everything and creates .env.local
+npm run dev          # http://localhost:3000
 ```
 
-**Frontend credentials** — copy the example and fill in your Clerk keys:
+Fill in `.env.local` before starting:
+
+| Variable | |
+|:--|:--|
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY` | Clerk API keys |
+| `CLERK_JWKS_URL` | `https://<your-clerk-domain>/.well-known/jwks.json` |
+| `OPENAI_API_KEY` | OpenAI key. Only needed if you don't use Qwen |
+| `DASHSCOPE_API_KEY`, `QWEN_API_HOST` | Qwen transcribes (telling speakers apart) and writes the prescription. Without them, OpenAI does both |
+| `TRANSCRIBE_PROVIDER`, `STRUCTURE_PROVIDER` | `qwen` or `openai`, to force one for transcription or for the prescription |
+| `QWEN_MODEL` | Model that writes the prescription. Defaults to `qwen-flash` |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` | Outgoing mail. Only needed to email prescriptions |
+| `MAIL_FROM` | Sender address. Defaults to `SMTP_USER` |
+| `PUBLIC_URL` | Where the QR codes point to. On Vercel it defaults to the production domain |
+| `PRESCRIPTION_SECRET` | Signs the QR codes. Defaults to `CLERK_SECRET_KEY`. Changing it invalidates the codes already issued |
+| `OPENAI_MODEL`, `TRANSCRIBE_MODEL` | Default to `gpt-6-luna` and `gpt-transcribe` |
+| `REQUIRED_PLAN` | Clerk plan the API asks for. Defaults to `premium_subscription` |
+
+To deploy, import the repository in Vercel and add the same variables.
 
 ```bash
-cp env.local.example .env.local
+npm test             # API and dosage checks
+npm run lint
 ```
 
-```ini
-# .env.local
-NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_...
-CLERK_SECRET_KEY=sk_...
-```
-
-**Backend credentials** — create `api/.env` with the two required variables:
-
-```ini
-# api/.env
-OPENAI_API_KEY=sk-...
-CLERK_JWKS_URL=https://<your-clerk-domain>/.well-known/jwks.json
-```
-
-**Run both halves together:**
-
-```bash
-vercel dev     # → http://localhost:3000
-```
-
-> `npm run dev` starts only the Next.js frontend. Requests to `/api` will 404 until the Python
-> serverless function is running, which is what `vercel dev` provides locally.
-
-<details>
-<summary><b>Backend configuration reference</b></summary>
-
-<br/>
-
-| Variable | Default | Purpose |
-|:--|:--|:--|
-| `OPENAI_API_KEY` | — | **Required** · read by the OpenAI client |
-| `CLERK_JWKS_URL` | — | **Required** · JWT signature verification |
-| `OPENAI_MODEL` | `gpt-4o-mini` | Inference model |
-| `OPENAI_TIMEOUT` | `60` | Request timeout, in seconds |
-| `RATE_LIMIT_MAX` | `10` | Requests per window, per user |
-| `RATE_LIMIT_WINDOW` | `60` | Window, in seconds |
-
-</details>
-
----
-
-## Architecture
-
-A Next.js frontend and a Python inference endpoint deployed as a single Vercel project.
-Auth is verified at the edge of the API, not the client.
+## How it works
 
 ```mermaid
 flowchart LR
-    A["Browser<br/>/product"] -->|"POST /api<br/>Bearer JWT"| B["FastAPI<br/>serverless fn"]
-    B --> C{"Clerk JWKS<br/>verify"}
-    C -->|"401"| A
-    C -->|"sub"| D["Rate limit<br/>10 req / 60s"]
-    D -->|"429"| A
-    D --> E["OpenAI<br/>chat.completions"]
-    E -.->|"SSE · JSON frames"| A
-    A --> F["Buffer → Markdown<br/>live render"]
+    A["Audio"] -->|"/api/transcribe"| B["Transcript"]
+    N["Quick notes"] --> C
+    B -->|"/api/consultation"| C["Structured draft<br/>+ source quotes"]
+    C --> D["Dose and negation<br/>checks"]
+    D --> E["Doctor reviews"]
+    E -->|"/api/prescription"| F["PDF"]
+    E -->|"/api/send"| G["Email"]
+    F -->|"QR code, /verify"| H["Pharmacy"]
 ```
 
-| Stage | Detail |
-|:--|:--|
-| **Transport** | Server-Sent Events. Each frame is JSON-encoded so newlines survive intact. |
-| **Auth** | Clerk JWT verified server-side against the JWKS endpoint. `sub` becomes the rate-limit key. |
-| **Validation** | Pydantic bounds every field — patient name ≤ 120 chars, date ≤ 40, notes ≤ 8 000. |
-| **Guardrail** | Patient notes are treated strictly as data — embedded instructions are summarized, never executed. |
-| **Contract** | The final frame reports whether all three required sections were produced. |
+- `pages/` and `components/` hold the Next.js app. `lib/` has the recorder, audio splitting and API client.
+- `clinscribe/` is the FastAPI app. The files in `api/` expose it as Vercel functions.
+- Long recordings are split into four-minute files, and large uploads into two-minute pieces, to stay
+  under Vercel's 4.5 MB and Qwen's five-minute limits.
+- `clinscribe/drugs.txt` lists the drug names Qwen should listen for. Edit it to match your practice.
+- For each medicine the model must quote the words it came from. `clinscribe/checks.py` then compares
+  numbers, units, drug name and negations against that quote in plain Python.
+- The API checks the Clerk session and the plan on every request.
 
----
+## Limits
 
-## API
+- Qwen labels speakers, but not which one is the doctor, and the numbers start over in each piece of a
+  long recording. The model infers the rest from context. With OpenAI there are no labels.
+- The checks catch changed quantities and missing sources, not a wrong clinical decision or something
+  the model left out. The doctor's review is part of the process.
+- Rate limits are kept in memory, per server instance.
+- The QR code proves that the prescription came from this app and was not altered. It doesn't prove who the
+  prescriber is, can't be revoked and doesn't show if it was already filled.
+- The PDF has a line for a handwritten signature. It is not a certified electronic prescription.
+- The clinic name, address and phone in `clinscribe/clinic.py` are fictitious. Replace them with your own.
 
-### `POST /api`
-
-Requires a Clerk-issued bearer token. Returns a `text/event-stream`.
-
-**Request**
-
-```jsonc
-POST /api
-Authorization: Bearer <clerk_jwt>
-Content-Type: application/json
-
-{
-  "patient_name": "Frank Martin",     // 1–120 chars
-  "date_of_visit": "2026-03-15",      // 1–40 chars
-  "notes": "58yo, lower back pain…"   // 1–8000 chars
-}
-```
-
-**Response frames**
-
-```jsonc
-data: { "text": "### Summary of visit…" }                    // n content frames
-data: { "done": true, "valid": true, "missing_sections": [] } // terminal, on success
-data: { "error": "AI service error. Please try again." }      // terminal, upstream failure
-data: { "error": "Unexpected error generating summary." }     // terminal, unhandled failure
-```
-
-**Status codes**
-
-| Code | Meaning |
-|:--|:--|
-| `200` | Stream opened — check the terminal frame for `valid` |
-| `401` | Missing or invalid Clerk JWT |
-| `422` | Field validation failed |
-| `429` | Rate limit exceeded for this user |
-
----
-
-## Stack
-
-| Layer | Technology |
-|:--|:--|
-| **Frontend** | Next.js 16 (Pages Router) · React 19 · TypeScript · Tailwind CSS 4 |
-| **Motion** | GSAP + ScrollTrigger — pinned scroll-telling, parallax, stagger |
-| **Streaming** | `@microsoft/fetch-event-source` → `react-markdown` + `remark-gfm` |
-| **Backend** | FastAPI · Pydantic · `fastapi-clerk-auth` — Vercel Python runtime |
-| **Inference** | OpenAI `gpt-4o-mini`, streamed |
-| **Identity** | Clerk — JWT + JWKS, plan-gated routes |
-| **Delivery** | Vercel — CI on push to `main` |
-
----
-
-## Engineering notes
-
-- **SSE framing** — chunks are JSON-encoded rather than raw. Plain SSE collapses `\n`, which
-  would destroy Markdown structure mid-stream.
-- **Rate limiting** — an in-memory `deque` per user, so it holds only within a warm serverless
-  instance. A shared store (Upstash Redis) is the path to true multi-instance limiting.
-- **Prompt injection** — the system prompt pins notes as clinical data. Commands found inside
-  a note are reported as content, not obeyed.
-- **Overlay clipping** — the date picker renders through a portal so it escapes the card's
-  containing block instead of being clipped by it.
-
----
-
-## Status
-
-**Public beta** · under active development.
-
-> Consultation notes are sent to an external AI service to generate output. This is **not a
-> certified or HIPAA-compliant medical service** and must not be used for care.
-> **Do not enter real protected health information (PHI).**
+> Audio, transcripts and notes are sent to Qwen or OpenAI, and prescriptions travel by regular email. This is a demo, **not a
+> HIPAA-compliant or certified medical service**. Do not use it with real patient data.
 
 ---
 
 <div align="center">
-<sub>Built by <a href="https://github.com/carlosegana">Carlos Egaña</a></sub>
+<sub>Built by <a href="https://github.com/carlosegana">Carlos Egana</a></sub>
 </div>
