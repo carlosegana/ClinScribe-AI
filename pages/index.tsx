@@ -89,7 +89,28 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="prescription" className="wrap section">
+        <section className="wrap section" aria-labelledby="visit-title">
+          <h2 id="visit-title" className="max-w-[17ch]">Look at your patient, not at the keyboard.</h2>
+          <div className="grid md:grid-cols-2 gap-10 lg:gap-14 mt-10 lg:mt-14">
+            <figure>
+              <Film name="visit-desk" className="film-visit" label="A doctor talks with her patient while ClinScribe records on a laptop" />
+              <figcaption>
+                <h3>At the desk</h3>
+                ClinScribe records while you talk. Add a line of shorthand whenever it suits you.
+              </figcaption>
+            </figure>
+            <figure>
+              <Film name="visit-tablet" className="film-visit" label="A doctor taps ClinScribe on a tablet while his patient describes her back pain" />
+              <figcaption>
+                <h3>By the exam table</h3>
+                The same screen fits a tablet, so the notes go where you go.
+              </figcaption>
+            </figure>
+          </div>
+          <p className="visit-note">Scenes made with AI. These are not real doctors or patients.</p>
+        </section>
+
+        <section id="prescription" className="wrap section !pt-0">
           <Shorthand />
         </section>
 

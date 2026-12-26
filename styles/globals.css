@@ -137,6 +137,8 @@ body {
 .film :is(img, video) { display: block; width: 100%; height: 100%; }
 .film video { position: absolute; inset: 0; }
 .film-demo { aspect-ratio: 1280 / 800; }
+.film-visit { aspect-ratio: 16 / 9; }
+.visit-note { margin-top: 28px; font-size: 14px; color: var(--h-muted); }
 .film-check { aspect-ratio: 1040 / 640; }
 @media (min-width: 640px) {
   .film-check .film-toggle { right: auto; left: 12px; }
@@ -157,7 +159,7 @@ body {
 .film-toggle:hover { background: var(--h-deep); }
 .cs-app .film-toggle:focus-visible { border-radius: 50%; }
 @media (max-width: 639px) {
-  .film { width: 100%; max-width: 360px; margin-inline: auto; border-radius: 26px; }
+  .film:not(.film-visit) { width: 100%; max-width: 360px; margin-inline: auto; border-radius: 26px; }
   .film-demo { aspect-ratio: 390 / 760; }
   .film-check { aspect-ratio: 390 / 620; }
 }
